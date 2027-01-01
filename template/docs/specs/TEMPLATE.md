@@ -4,19 +4,19 @@ Ticket: · Status: Draft / Approved / Built
 
 <!-- About a page, for changes that are costly to get wrong. Small fixes need none. Delete what does not apply. -->
 
-## Requirements
+## User requirements
 
 Who can do what that they cannot do today, and why it matters now. What is left out.
 
-## Design
+## Architecture
 
 The approach, what it builds on and the trade-offs. Cover data, security and failure only where they change.
 
 ## How to verify
 
-1. What it does:
-2. How well it does it:
-3. Documents to update:
+1. Functional, what it does:
+2. Non-functional, how well it does it:
+3. Documentation to update:
 
 ## Open questions
 

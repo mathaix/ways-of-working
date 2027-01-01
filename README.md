@@ -52,6 +52,17 @@ Done when:
 - The setup is a script, and running it twice does no harm
 ```
 
+## Templates
+
+| Template | Asks for | Where |
+|---|---|---|
+| Ticket | What, why, done when | [`ticket` skill](template/.agents/skills/ticket/SKILL.md) |
+| Spec | User requirements, architecture, how to verify | [`docs/specs/TEMPLATE.md`](template/docs/specs/TEMPLATE.md) |
+| Verification | What was checked, what it showed, what was not checked | [`verify` skill](template/.agents/skills/verify/SKILL.md) |
+| Daily note | Done, next, blocked, notes | [`daily` skill](template/.agents/skills/daily/SKILL.md) |
+
+Each template lives in one place, so there is one file to change when your team agrees on something different.
+
 ## Skills and a Makefile
 
 ![The Makefile holds steps with one right answer, skills hold the judgment, and the skill calls the command](docs/images/skills-and-makefile.svg)
@@ -59,7 +70,7 @@ Done when:
 | Skill | What it does |
 |---|---|
 | `ticket` | Writes and updates tickets, and shows what is on your plate |
-| `verify` | Gathers evidence for function, quality and documents |
+| `verify` | Gathers functional, non-functional and documentation evidence |
 | `daily` | Writes a 60-word note, and answers "what did the team work on?" |
 | `retro` | Finds friction and good habits in your own sessions, privately |
 
