@@ -1,6 +1,6 @@
 # Ways of working with agents and people
 
-A small template for teams where people and coding agents build together. It adds five rules, four skills and three commands to a repo you already have.
+A small template for teams where people and coding agents build together. It adds five rules, four skills and a few `make` commands to a repo you already have.
 
 **People decide what and why. Agents decide how. Someone with fresh eyes checks the result.**
 
@@ -11,12 +11,15 @@ git clone <this repo> && cd ways-of-working
 ./install.sh path/to/your/repo
 ```
 
-It never overwrites your files, and running it twice is safe. You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com).
+It never overwrites your files, and running it twice is safe. You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com). Ticket commands also need the [Linear CLI](https://github.com/schpet/linear-cli), a community project. For another tracker, change those lines in `.ways/ways.mk`. They are tested against a stand-in, not yet against a live Linear workspace.
 
 ## What you get
 
 | | What it does |
 |---|---|
+| `make plate` | My open tickets, and the reviews that are waiting |
+| `make ticket`, `ticket-new`, `ticket-state`, `ticket-note` | Read, create, move and comment on tickets without opening the tracker |
+| `make push` | Pushes the branch and opens a pull request linked to its ticket |
 | `make flow` | Shows how long pull requests wait and which reviews are overdue |
 | `make daily` | Lists what you did today. `WHO=team` covers everyone |
 | `make daily-draft AGENT=claude` | Has an agent write it up. `codex` works too. It never posts |
