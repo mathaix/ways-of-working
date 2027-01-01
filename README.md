@@ -7,11 +7,15 @@ A small template for teams where people and coding agents build together. It add
 ## Install
 
 ```sh
-git clone <this repo> && cd ways-of-working
+git clone https://github.com/mathaix/ways-of-working && cd ways-of-working
 ./install.sh path/to/your/repo
 ```
 
-It never overwrites your files, and running it twice is safe. You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com). Ticket commands also need the [Linear CLI](https://github.com/schpet/linear-cli), a community project. For another tracker, change those lines in `.ways/ways.mk`. They are tested against a stand-in, not yet against a live Linear workspace.
+It copies files and adds a few lines to `AGENTS.md`, `CLAUDE.md` and `Makefile`. It installs no software and commits nothing. Review with `git diff`, then commit, so your whole team gets it.
+
+To update, pull this repo and run the same command again. It refreshes the shared scripts and commands in `.ways/`, so put your own commands in your `Makefile`. It never overwrites your skills, your spec template or uncommitted changes, and it tells you which ones differ.
+
+You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com). Ticket commands also need the [Linear CLI](https://github.com/schpet/linear-cli), a community project. For another tracker, change those lines in `.ways/ways.mk`. They are tested against a stand-in, not yet against a live Linear workspace.
 
 ## What you get
 
@@ -58,5 +62,7 @@ Change the list of things that need a person to fit your own risks.
 - [Claramap Builder](https://github.com/mathaix/claramap-builder): scoped work, independent review and learning from past runs
 
 This is an independent template. It includes no code from those projects except ideas its author first used in Claramap Builder, and none of them endorse it.
+
+Claramap Builder is separate. It is one way to do the build step with Claude Code, and its `/improve-workflow` goes deeper than `retro`.
 
 MIT licensed. Run `make test` before sending a change.
