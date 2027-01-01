@@ -1,0 +1,55 @@
+# Ways of working with agents and people
+
+A small template for teams where people and coding agents build together. It adds five rules, four skills and three commands to a repo you already have.
+
+**People decide what and why. Agents decide how. Someone with fresh eyes checks the result.**
+
+## Install
+
+```sh
+git clone <this repo> && cd ways-of-working
+./install.sh path/to/your/repo
+```
+
+It never overwrites your files, and running it twice is safe. You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com).
+
+## What you get
+
+| | What it does |
+|---|---|
+| `make flow` | Shows how long pull requests wait and which reviews are overdue |
+| `make daily` | Lists what you did today. `WHO=team` covers everyone |
+| `make daily-draft AGENT=claude` | Has an agent write it up. `codex` works too. It never posts |
+| `ticket` skill | What, why and a "done when" that someone can check |
+| `verify` skill | Evidence for function, quality and documents |
+| `daily` skill | A 60-word note, and answers to "what did the team work on?" |
+| `retro` skill | Learns from your own sessions, privately |
+| `docs/specs/TEMPLATE.md` | One page: requirements, design, how to verify |
+| `AGENTS.md` section | Five rules |
+
+Skills are plain `SKILL.md` files in `.agents/skills/`, which Codex reads. Claude Code gets links to the same files. Any other agent can be pointed at them.
+
+## How work moves
+
+```
+ticket → spec, if a wrong turn is costly → build → fresh review → verify → done
+   ↑                                                                      │
+   └───────────────────────── measure, retro, fix one thing ──────────────┘
+```
+
+## Keep it small
+
+Capable agents need goals, boundaries and a way to check their work, not a script. Before adding a rule, try removing a step, writing a test or adding a command. When you do add one, look for one to delete.
+
+Change the list of things that need a person to fit your own risks.
+
+## Credits
+
+- [Specflow](https://www.specflow.com/) by SpecStory: plan before prompting, and keep refining the intent
+- [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) by Google: design with context, review without it
+- [FreeHand](https://github.com/microsoft/FreeHand) by Microsoft: leave the decisions to a capable model
+- [Claramap Builder](https://github.com/mathaix/claramap-builder): scoped work, independent review and learning from past runs
+
+This is an independent template. It includes no code from those projects except ideas its author first used in Claramap Builder, and none of them endorse it.
+
+MIT licensed. Run `make test` before sending a change.
