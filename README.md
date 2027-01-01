@@ -1,68 +1,113 @@
 # Ways of working with agents and people
 
-A small template for teams where people and coding agents build together. It adds five rules, four skills and a few `make` commands to a repo you already have.
+A small, open-source way for a team of people and coding agents to work together. Add it to a repo you already have. It works with any agent, because it is only Markdown files and `make` commands.
+
+![Work moves from ticket to spec, build, verify and release, then measure and learn feed the next ticket](docs/images/system.svg)
+
+## Why
+
+One person with a few agents can move fast. Put several of them on a team and everyone has a different style. This gives the team one thing to agree on: what a ticket looks like, when to write a spec, what "done" means, and how a change reaches production.
 
 **People decide what and why. Agents decide how. Someone with fresh eyes checks the result.**
 
 ## Install
 
+You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com).
+
 ```sh
-git clone https://github.com/mathaix/ways-of-working && cd ways-of-working
+git clone https://github.com/mathaix/ways-of-working
+cd ways-of-working
 ./install.sh path/to/your/repo
 ```
 
-It copies files and adds a few lines to `AGENTS.md`, `CLAUDE.md` and `Makefile`. It installs no software and commits nothing. Review with `git diff`, then commit, so your whole team gets it.
+Then, in your repo, review with `git diff` and `git status`, try `make flow`, and commit. Your team gets it with their next pull.
 
-To update, pull this repo and run the same command again. It refreshes the shared scripts and commands in `.ways/`, so put your own commands in your `Makefile`. It never overwrites your skills, your spec template or uncommitted changes, and it tells you which ones differ.
+The installer copies files and adds a few lines to `AGENTS.md`, `CLAUDE.md` and `Makefile`. It installs no software, commits nothing and never overwrites your own files.
 
-You need `make`, Node 20 or later and a signed-in [GitHub CLI](https://cli.github.com). Ticket commands also need the [Linear CLI](https://github.com/schpet/linear-cli), a community project. For another tracker, change those lines in `.ways/ways.mk`. They are tested against a stand-in, not yet against a live Linear workspace.
+The ticket commands also need the [Linear CLI](https://github.com/schpet/linear-cli), a community project. For Jira, GitHub Issues or a todo list, change those lines in `.ways/ways.mk`.
 
-## What you get
+## A day with it
 
-| | What it does |
+| Step | Run, or ask your agent |
+|---|---|
+| See what is on your plate | `make plate` |
+| Write a ticket | "Use the ticket skill to write this up" |
+| Pull a ticket | `make ticket ID=ENG-42` |
+| Write a spec, only if a wrong turn is costly | Copy `docs/specs/TEMPLATE.md` |
+| Prove it works | "Use the verify skill" |
+| Push and open a linked pull request | `make push ID=ENG-42 FILE=proof.md` |
+| Share what you did | `make daily`, or `make daily-draft AGENT=claude` |
+| Find what is waiting | `make flow` |
+| Learn from your own sessions | "Use the retro skill on this week" |
+
+A ticket has one shape, whatever the work is:
+
+```
+Title: Staging has its own database
+Label: Chore
+What: Create a separate database for staging.
+Why: Staging shares one with development, so tests overwrite each other.
+Done when:
+- Staging reads and writes only to the new database
+- The setup is a script, and running it twice does no harm
+```
+
+## Skills and a Makefile
+
+![The Makefile holds steps with one right answer, skills hold the judgment, and the skill calls the command](docs/images/skills-and-makefile.svg)
+
+| Skill | What it does |
+|---|---|
+| `ticket` | Writes and updates tickets, and shows what is on your plate |
+| `verify` | Gathers evidence for function, quality and documents |
+| `daily` | Writes a 60-word note, and answers "what did the team work on?" |
+| `retro` | Finds friction and good habits in your own sessions, privately |
+
+| Command | What it does |
 |---|---|
 | `make plate` | My open tickets, and the reviews that are waiting |
-| `make ticket`, `ticket-new`, `ticket-state`, `ticket-note` | Read, create, move and comment on tickets without opening the tracker |
+| `make ticket`, `ticket-new`, `ticket-state`, `ticket-note` | Read, create, move and comment on tickets |
 | `make push` | Pushes the branch and opens a pull request linked to its ticket |
-| `make flow` | Shows how long pull requests wait and which reviews are overdue |
-| `make daily` | Lists what you did today. `WHO=team` covers everyone |
-| `make daily-draft AGENT=claude` | Has an agent write it up. `codex` works too. It never posts |
-| `ticket` skill | What, why and a "done when" that someone can check |
-| `verify` skill | Evidence for function, quality and documents |
-| `daily` skill | A 60-word note, and answers to "what did the team work on?" |
-| `retro` skill | Learns from your own sessions, privately |
-| `docs/specs/TEMPLATE.md` | One page: requirements, design, how to verify |
-| `AGENTS.md` section | Five rules |
+| `make flow` | How long pull requests wait, and which reviews are overdue |
+| `make daily` | What you did today. `WHO=team` covers everyone |
+| `make daily-draft AGENT=claude` | The same, written up by an agent. `codex` works too. It never posts |
 
-Skills are plain `SKILL.md` files in `.agents/skills/`, which Codex reads. Claude Code gets links to the same files. Any other agent can be pointed at them.
+Skills live in `.agents/skills/`, which Codex reads. Claude Code gets links to the same files. Any other agent can be pointed at them.
 
-## How work moves
+## The path to production
 
-```
-ticket → spec, if a wrong turn is costly → build → fresh review → verify → done
-   ↑                                                                      │
-   └───────────────────────── measure, retro, fix one thing ──────────────┘
-```
+![A change moves from branch to main to staging to production, with checks and an approval, and can roll back to the last good version](docs/images/release-path.svg)
+
+This is the practice to aim for. The template does not include a pipeline, because that depends on where you run things. It adds one rule: changes reach production only through yours. Enforce that with permissions, not only with words.
+
+## What is tested
+
+| Part | State |
+|---|---|
+| `make flow`, `daily`, `daily-draft` | Used on real pull requests |
+| Installer | Automated tests |
+| Ticket commands and `make push` | Tested against a stand-in, not yet a live Linear workspace |
+| `verify` and `retro` skills | Written, not yet used on real work |
+
+## Update
+
+Pull this repo and run `./install.sh` again. It refreshes the shared files in `.ways/`, so keep your own commands in your `Makefile`. It leaves your skills, your spec template and any uncommitted changes alone, and tells you which ones differ.
 
 ## Make it yours
 
-The value is in the agreement, not in these exact answers. Read the template with your team, argue about it, and change what does not fit. Later changes go through a pull request, like any other code.
+Read it with your team, argue about it, and change what does not fit. Later changes go through a pull request, like any other code.
 
-## Keep it small
-
-Capable agents need goals, boundaries and a way to check their work, not a script. Before adding a rule, try removing a step, writing a test or adding a command. When you do add one, look for one to delete.
-
-Change the list of things that need a person to fit your own risks.
+Keep it small. Before adding a rule, try removing a step, writing a test or adding a command.
 
 ## Credits
 
 - [Specflow](https://www.specflow.com/) by SpecStory: plan before prompting, and keep refining the intent
 - [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) by Google: design with context, review without it
 - [FreeHand](https://github.com/microsoft/FreeHand) by Microsoft: leave the decisions to a capable model
-- [Claramap Builder](https://github.com/mathaix/claramap-builder): scoped work, independent review and learning from past runs
+- [Claramap Builder](https://github.com/mathaix/claramap-builder): one way to do the build step with Claude Code. Its `/improve-workflow` goes deeper than `retro`
 
 This is an independent template. It includes no code from those projects except ideas its author first used in Claramap Builder, and none of them endorse it.
 
-Claramap Builder is separate. It is one way to do the build step with Claude Code, and its `/improve-workflow` goes deeper than `retro`.
+## Contribute
 
-MIT licensed. Run `make test` before sending a change.
+Run `make test` before sending a change. [MIT licensed](LICENSE).
