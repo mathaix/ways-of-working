@@ -1,6 +1,4 @@
-# Claramap Ways of Working
-
-A shared way of working for teams of people and coding agents. Part of [Claramap](https://claramap.com).
+# Ways of working with agents and people
 
 A small template for teams where people and coding agents build together. It adds five rules, four skills and three commands to a repo you already have.
 
