@@ -1,4 +1,6 @@
-# Ways of working with agents and people
+# Claramap Ways of Working
+
+A shared way of working for teams of people and coding agents. Part of [Claramap](https://claramap.com).
 
 A small template for teams where people and coding agents build together. It adds five rules, four skills and three commands to a repo you already have.
 
@@ -36,6 +38,10 @@ ticket → spec, if a wrong turn is costly → build → fresh review → verify
    ↑                                                                      │
    └───────────────────────── measure, retro, fix one thing ──────────────┘
 ```
+
+## Make it yours
+
+The value is in the agreement, not in these exact answers. Read the template with your team, argue about it, and change what does not fit. Later changes go through a pull request, like any other code.
 
 ## Keep it small
 
